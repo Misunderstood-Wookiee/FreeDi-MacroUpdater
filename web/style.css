@@ -452,6 +452,10 @@ select {
   accent-color: var(--accent);
 }
 
+.macro-keep {
+  margin-top: 0.6rem;
+}
+
 .macro-name {
   display: block;
   font-size: 1.05rem;

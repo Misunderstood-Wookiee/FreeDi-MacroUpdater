@@ -115,6 +115,8 @@
     "newDesc": "Cette macro n’existe pas localement et peut être ajoutée.",
     "selectionHint": "Cochée = installer cette version, décochée = ignorer cette version.",
     "localModifiedBadge": "Modifiée localement",
+    "ownEditHint": "Vous avez modifié cette macro, elle n'est donc pas cochée. Cochez-la pour remplacer votre modification par cette version. Si vous ne la cochez pas, votre macro est conservée et cette version sera de nouveau affichée la prochaine fois.",
+    "keepMine": "Garder ma macro et ne plus afficher cette version",
     "version": "Version",
     "source": "Source"
   },

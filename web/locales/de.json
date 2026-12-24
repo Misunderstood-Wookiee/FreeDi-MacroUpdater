@@ -115,6 +115,8 @@
     "newDesc": "Dieses Makro existiert lokal nicht und kann hinzugefügt werden.",
     "selectionHint": "Markiert = diese Version installieren, nicht markiert = diese Version überspringen.",
     "localModifiedBadge": "Lokal geändert",
+    "ownEditHint": "Du hast dieses Makro selbst geändert, deshalb ist es nicht angehakt. Hake es an, um deine Änderung durch diese Version zu ersetzen. Ohne Haken bleibt dein Makro, und diese Version wird beim nächsten Mal wieder angezeigt.",
+    "keepMine": "Mein Makro behalten und diese Version nicht mehr anzeigen",
     "version": "Version",
     "source": "Quelle"
   },

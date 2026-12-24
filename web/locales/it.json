@@ -115,6 +115,8 @@
     "newDesc": "Questa macro non esiste localmente e può essere aggiunta.",
     "selectionHint": "Selezionata = installa questa versione, non selezionata = salta questa versione.",
     "localModifiedBadge": "Modificata localmente",
+    "ownEditHint": "Hai modificato questa macro, quindi non è selezionata. Selezionala per sostituire la tua modifica con questa versione. Se non la selezioni, la tua macro resta e questa versione verrà mostrata di nuovo la prossima volta.",
+    "keepMine": "Mantieni la mia macro e non mostrare più questa versione",
     "version": "Versione",
     "source": "Sorgente"
   },

@@ -115,6 +115,8 @@
     "newDesc": "Esta macro no existe localmente y puede añadirse.",
     "selectionHint": "Marcada = instalar esta versión, desmarcada = omitir esta versión.",
     "localModifiedBadge": "Modificada localmente",
+    "ownEditHint": "Has cambiado esta macro, por eso no está marcada. Márcala para reemplazar tu cambio por esta versión. Si no la marcas, tu macro se conserva y esta versión se mostrará de nuevo la próxima vez.",
+    "keepMine": "Conservar mi macro y no volver a mostrar esta versión",
     "version": "Versión",
     "source": "Fuente"
   },

@@ -115,6 +115,8 @@
     "newDesc": "This macro does not exist locally and can be added.",
     "selectionHint": "Checked = install this version, unchecked = skip this version.",
     "localModifiedBadge": "Locally modified",
+    "ownEditHint": "You changed this macro yourself, so it is not ticked. Tick it to replace your change with this version. If you leave it unticked, your macro stays and this version is shown again next time.",
+    "keepMine": "Keep my macro and do not show this version again",
     "version": "Version",
     "source": "Source"
   },

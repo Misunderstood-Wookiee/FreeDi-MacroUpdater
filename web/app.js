@@ -1174,19 +1174,59 @@ function describeMacroChange(type) {
 /**
  * Build the selection checkbox and wire it to shared selection state.
  *
+ * A macro the user changed starts unticked and, left that way, is not sent at all: it stays
+ * as it is and is offered again. Unticking an official change skips that version.
+ *
  * @param {string} type
- * @param {string} macroName
+ * @param {{name: string, local_modified?: boolean}} macro
  * @returns {HTMLInputElement}
  */
-function createMacroCheckbox(type, macroName) {
+function createMacroCheckbox(type, macro) {
   const checkbox = createElement('input', 'macro-checkbox');
   checkbox.type = 'checkbox';
-  checkbox.checked = true;
+  checkbox.checked = !macro.local_modified;
   checkbox.addEventListener('change', () => {
-    appState.selected.set(macroName, checkbox.checked ? type : 'skip');
+    if (checkbox.checked) {
+      appState.selected.set(macro.name, type);
+    } else if (macro.local_modified) {
+      appState.selected.delete(macro.name);
+    } else {
+      appState.selected.set(macro.name, 'skip');
+    }
     updateSelectionCount();
   });
   return checkbox;
+}
+
+/**
+ * Build the option that hides this version of a macro the user changed.
+ *
+ * @param {string} macroName
+ * @param {HTMLInputElement} replaceCheckbox
+ * @returns {HTMLElement}
+ */
+function createKeepMineOption(macroName, replaceCheckbox) {
+  const option = createElement('label', 'macro-title macro-keep');
+  const keep = createElement('input', 'macro-checkbox');
+  keep.type = 'checkbox';
+  keep.checked = false;
+  keep.addEventListener('change', () => {
+    if (keep.checked) {
+      replaceCheckbox.checked = false;
+      appState.selected.set(macroName, 'skip');
+    } else {
+      appState.selected.delete(macroName);
+    }
+    updateSelectionCount();
+  });
+  replaceCheckbox.addEventListener('change', () => {
+    if (replaceCheckbox.checked) {
+      keep.checked = false;
+    }
+  });
+  option.appendChild(keep);
+  option.appendChild(createElement('span', '', i18n.t('macro.keepMine')));
+  return option;
 }
 
 /**
@@ -1194,14 +1234,16 @@ function createMacroCheckbox(type, macroName) {
  *
  * @param {string} type
  * @param {{name: string, local_modified?: boolean}} macro
+ * @param {HTMLInputElement} checkbox
  * @returns {HTMLElement}
  */
-function createMacroTitle(type, macro) {
+function createMacroTitle(type, macro, checkbox) {
   const title = createElement('label', 'macro-title');
   const titleText = createElement('div');
   const name = createElement('strong', 'macro-name', macro.name);
   const summary = createElement('p', 'macro-summary', describeMacroChange(type));
-  const hint = createElement('p', 'macro-summary', i18n.t('macro.selectionHint'));
+  const hintKey = macro.local_modified ? 'macro.ownEditHint' : 'macro.selectionHint';
+  const hint = createElement('p', 'macro-summary', i18n.t(hintKey));
 
   titleText.appendChild(name);
   titleText.appendChild(summary);
@@ -1209,7 +1251,7 @@ function createMacroTitle(type, macro) {
     titleText.appendChild(createElement('span', 'macro-badge macro-badge-local', i18n.t('macro.localModifiedBadge')));
   }
   titleText.appendChild(hint);
-  title.appendChild(createMacroCheckbox(type, macro.name));
+  title.appendChild(checkbox);
   title.appendChild(titleText);
   return title;
 }
@@ -1237,13 +1279,14 @@ function appendMacroMeta(meta, macro) {
  *
  * @param {string} type
  * @param {{name: string, version?: string, path?: string, local_modified?: boolean}} macro
+ * @param {HTMLInputElement} checkbox
  * @returns {HTMLElement}
  */
-function createMacroHeader(type, macro) {
+function createMacroHeader(type, macro, checkbox) {
   const head = createElement('div', 'macro-header');
   const meta = createElement('div', 'macro-meta');
 
-  head.appendChild(createMacroTitle(type, macro));
+  head.appendChild(createMacroTitle(type, macro, checkbox));
   appendMacroMeta(meta, macro);
   head.appendChild(meta);
   return head;
@@ -1253,13 +1296,17 @@ function createMacroHeader(type, macro) {
  * Build one macro card, including diff details when present.
  *
  * @param {string} type
- * @param {{name: string, version?: string, path?: string, diff?: string}} macro
+ * @param {{name: string, version?: string, path?: string, diff?: string, local_modified?: boolean}} macro
  * @returns {HTMLElement}
  */
 function rowForMacro(type, macro) {
   const row = createElement('div', 'macro-row');
-  const head = createMacroHeader(type, macro);
+  const checkbox = createMacroCheckbox(type, macro);
+  const head = createMacroHeader(type, macro, checkbox);
   row.appendChild(head);
+  if (macro.local_modified) {
+    row.appendChild(createKeepMineOption(macro.name, checkbox));
+  }
 
   // Always expose review details for updates, including version-only updates
   // where the textual macro body is unchanged.
@@ -1269,7 +1316,12 @@ function rowForMacro(type, macro) {
     row.appendChild(createDiffDetails(macro.diff));
   }
 
-  appState.selected.set(macro.name, type);
+  // The user's own edit is only replaced when the user ticks it.
+  if (macro.local_modified) {
+    appState.selected.delete(macro.name);
+  } else {
+    appState.selected.set(macro.name, type);
+  }
   updateSelectionCount();
   return row;
 }
