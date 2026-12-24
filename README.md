@@ -31,9 +31,11 @@ Written by Jürgen Herrmann ([Shadowrom2020](https://github.com/Shadowrom2020)),
 
 ## Installation
 
-Run from the repository root:
+The FreeDi v3.00 image already contains the updater. On your own system:
 
 ```bash
+git clone https://github.com/Phil1988/FreeDi-MacroUpdater.git ~/FreeDi-MacroUpdater
+cd ~/FreeDi-MacroUpdater
 bash install.sh
 ```
 
@@ -97,9 +99,9 @@ The uninstaller safely reverts installer changes:
 python3 run.py
 ```
 
-Server listens on `0.0.0.0:8000`.
+Server listens on `127.0.0.1:8000` only, because the API has no login. nginx forwards `/freedi-macros/` to it.
 
-- Direct UI: `http://<printer-ip>:8000/`
+- UI on the same machine: `http://127.0.0.1:8000/`
 - API status: `http://127.0.0.1:8000/api/status`
 
 ## API Endpoints

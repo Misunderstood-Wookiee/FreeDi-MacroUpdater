@@ -13,6 +13,7 @@ import json
 import re
 import time
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path, PurePosixPath
 from typing import Any, Dict, Iterable
 from urllib import request
@@ -111,6 +112,12 @@ def _download_text(url: str, timeout: float = 8.0) -> str:
                 time.sleep(0.25 * (attempt + 1))
                 continue
             raise SourceError(f"Network error for {url}: {exc.reason}") from exc
+        except (OSError, HTTPException) as exc:
+            # Timeout or lost connection while reading: urllib does not wrap these.
+            if attempt < MAX_RETRIES:
+                time.sleep(0.25 * (attempt + 1))
+                continue
+            raise SourceError(f"Network error for {url}: {exc}") from exc
 
     raise SourceError(f"Network error for {url}")
 

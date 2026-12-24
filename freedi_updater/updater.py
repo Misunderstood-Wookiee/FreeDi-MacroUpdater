@@ -59,10 +59,14 @@ class CacheMetadataEntry(TypedDict):
     path: str
 
 
-class ScanCacheEntry(TypedDict):
+class _ScanCacheBase(TypedDict):
     created_at: float
     sections: dict[str, str]
     versions: dict[str, str]
+
+
+class ScanCacheEntry(_ScanCacheBase, total=False):
+    local_modified: list[str]
 
 
 class MacroStateEntry(TypedDict):
@@ -896,13 +900,33 @@ class UpdaterService:
             if local_entry is not None:
                 local_checksum_sha256 = self._sha256(self._normalize_macro_text(local_entry.text))
                 if installed_checksum_sha256:
-                    is_locally_modified = installed_checksum_sha256 != local_checksum_sha256
+                    # An official text is never the user's own edit, even if it is not the one
+                    # this updater installed last (another model chosen, macros.cfg replaced
+                    # by FreeDi, backup restored).
+                    is_locally_modified = (
+                        installed_checksum_sha256 != local_checksum_sha256
+                        and (
+                            manifest_macro.previous_checksums is None
+                            or self._differs_from_official(manifest_macro, local_checksum_sha256)
+                        )
+                    )
                 else:
                     is_locally_modified = self._differs_from_official(
                         manifest_macro, local_checksum_sha256
                     )
 
-            if target_version and installed_version == target_version and not is_locally_modified:
+            # The saved version only counts while the text is still the one it was saved for.
+            text_replaced = (
+                local_entry is not None
+                and bool(installed_checksum_sha256)
+                and installed_checksum_sha256 != local_checksum_sha256
+            )
+            if (
+                target_version
+                and installed_version == target_version
+                and not is_locally_modified
+                and not text_replaced
+            ):
                 continue
             if target_version and skipped_version == target_version:
                 continue
@@ -975,6 +999,7 @@ class UpdaterService:
             "created_at": time.time(),
             "sections": remote_section_cache,
             "versions": remote_version_cache,
+            "local_modified": [item["name"] for item in modified if item["local_modified"]],
         }
         return ScanResult(
             scan_id=scan_id,
@@ -1058,6 +1083,9 @@ class UpdaterService:
 
             state = self._load_macro_state()
             version_cache = self._scan_cache[scan_id].get("versions", {})
+            # A user's own edit of the current version can be skipped too, otherwise it is
+            # offered on every scan and the badge in Mainsail never goes away.
+            own_edits = set(self._scan_cache[scan_id].get("local_modified", []))
             for item in updates:
                 item_name = item.get("name")
                 action = item.get("action")
@@ -1091,7 +1119,7 @@ class UpdaterService:
                         "installed_checksum_sha256": installed_checksum,
                     }
                 else:
-                    if installed_version != target_version:
+                    if installed_version != target_version or item_name in own_edits:
                         state[item_name] = {
                             "installed_version": installed_version,
                             "skipped_version": target_version,
@@ -1241,11 +1269,15 @@ class UpdaterService:
                 dir=str(path.parent),
                 delete=False,
             ) as temp_file:
+                # Set before writing: a full disk must not leave the temporary file behind.
+                temp_path = Path(temp_file.name)
                 temp_file.write(content)
                 temp_file.flush()
                 os.fsync(temp_file.fileno())
-                temp_path = Path(temp_file.name)
 
+            # The temporary file is 0600; keep the mode the user's file had.
+            if path.exists():
+                os.chmod(temp_path, path.stat().st_mode & 0o777)
             temp_path.replace(path)
         except Exception:
             if temp_path is not None:

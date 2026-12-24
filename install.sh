@@ -294,7 +294,9 @@ patch_nginx_config() {
 
 enable_and_start_services() {
 	systemctl daemon-reload
-	systemctl enable --now "${SERVICE_NAME}"
+	systemctl enable "${SERVICE_NAME}"
+	# restart, not "enable --now": a running service would keep the old code after an update.
+	systemctl restart "${SERVICE_NAME}"
 
 	if systemctl is-active --quiet nginx; then
 		systemctl reload nginx
