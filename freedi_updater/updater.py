@@ -59,14 +59,10 @@ class CacheMetadataEntry(TypedDict):
     path: str
 
 
-class _ScanCacheBase(TypedDict):
+class ScanCacheEntry(TypedDict):
     created_at: float
     sections: dict[str, str]
     versions: dict[str, str]
-
-
-class ScanCacheEntry(_ScanCacheBase, total=False):
-    local_modified: list[str]
 
 
 class MacroStateEntry(TypedDict):
@@ -999,7 +995,6 @@ class UpdaterService:
             "created_at": time.time(),
             "sections": remote_section_cache,
             "versions": remote_version_cache,
-            "local_modified": [item["name"] for item in modified if item["local_modified"]],
         }
         return ScanResult(
             scan_id=scan_id,
@@ -1083,9 +1078,6 @@ class UpdaterService:
 
             state = self._load_macro_state()
             version_cache = self._scan_cache[scan_id].get("versions", {})
-            # A user's own edit of the current version can be skipped too, otherwise it is
-            # offered on every scan and the badge in Mainsail never goes away.
-            own_edits = set(self._scan_cache[scan_id].get("local_modified", []))
             for item in updates:
                 item_name = item.get("name")
                 action = item.get("action")
@@ -1119,13 +1111,12 @@ class UpdaterService:
                         "installed_checksum_sha256": installed_checksum,
                     }
                 else:
-                    if installed_version != target_version or item_name in own_edits:
-                        state[item_name] = {
-                            "installed_version": installed_version,
-                            "skipped_version": target_version,
-                            "installed_checksum_sha256": installed_checksum,
-                        }
-                        skipped_count += 1
+                    state[item_name] = {
+                        "installed_version": installed_version,
+                        "skipped_version": target_version,
+                        "installed_checksum_sha256": installed_checksum,
+                    }
+                    skipped_count += 1
 
             if selected_names:
                 updated_content = self.paths.macros_cfg.read_text(encoding="utf-8")

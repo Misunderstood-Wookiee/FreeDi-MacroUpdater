@@ -92,7 +92,7 @@
     "retry": "Reintentar conexión"
   },
   "restartModal": {
-    "title": "Restart Klipper Manually",
+    "title": "Reinicia Klipper manualmente",
     "dismiss": "OK"
   },
   "settings": {
@@ -197,16 +197,16 @@
       "backup": "Copia de seguridad creada en {path}."
     },
     "applyRestarted": {
-      "title": "Macros updated and Klipper is restarting",
-      "detail": "A restart command was sent to Klipper. It should be ready again shortly."
+      "title": "Macros actualizadas y Klipper se está reiniciando",
+      "detail": "Se ha enviado a Klipper la orden de reinicio. Debería estar listo en breve."
     },
     "applyRestartManual": {
-      "title": "Macros updated, but Klipper restart is not safe right now",
-      "detail": "Your changes were saved. Please restart Klipper manually when the printer is no longer printing or paused."
+      "title": "Macros actualizadas, pero ahora no es seguro reiniciar Klipper",
+      "detail": "Tus cambios se han guardado. Reinicia Klipper manualmente cuando la impresora ya no esté imprimiendo ni en pausa."
     },
     "applyRestartUnreachable": {
-      "title": "Macros updated, but automatic restart was unavailable",
-      "detail": "Your changes were saved. Moonraker could not be reached, so please restart Klipper manually when it is safe."
+      "title": "Macros actualizadas, pero no se pudo reiniciar automáticamente",
+      "detail": "Tus cambios se han guardado. No se pudo contactar con Moonraker, así que reinicia Klipper manualmente cuando sea seguro."
     },
     "cacheCleanupFailed": {
       "title": "Error al limpiar la caché",

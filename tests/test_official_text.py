@@ -61,6 +61,12 @@ class OfficialTextTest(unittest.TestCase):
         self.assertEqual(self.service.scan().modified, [])
         self.assertEqual(self.cfg.read_text(encoding="utf-8"), OWN)
 
+    def test_skip_is_kept_after_going_back_to_an_older_official_text(self) -> None:
+        self.scan(NEW)
+        result = self.scan(OLD)
+        self.service.apply(result.scan_id, [{"name": "A", "action": "skip"}])
+        self.assertEqual(self.service.scan().modified, [])
+
     @unittest.skipIf(os.name == "nt", "POSIX file modes")
     def test_apply_keeps_the_file_mode(self) -> None:
         result = self.scan(OLD)

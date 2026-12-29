@@ -92,7 +92,7 @@
     "retry": "Verbindung erneut versuchen"
   },
   "restartModal": {
-    "title": "Restart Klipper Manually",
+    "title": "Klipper manuell neu starten",
     "dismiss": "OK"
   },
   "settings": {
@@ -197,16 +197,16 @@
       "backup": "Backup erstellt unter {path}."
     },
     "applyRestarted": {
-      "title": "Macros updated and Klipper is restarting",
-      "detail": "A restart command was sent to Klipper. It should be ready again shortly."
+      "title": "Makros aktualisiert und Klipper startet neu",
+      "detail": "Klipper wurde zum Neustart aufgefordert. Er sollte in Kürze wieder bereit sein."
     },
     "applyRestartManual": {
-      "title": "Macros updated, but Klipper restart is not safe right now",
-      "detail": "Your changes were saved. Please restart Klipper manually when the printer is no longer printing or paused."
+      "title": "Makros aktualisiert, aber ein Neustart von Klipper ist gerade nicht sicher",
+      "detail": "Deine Änderungen sind gespeichert. Starte Klipper manuell neu, wenn der Drucker nicht mehr druckt oder pausiert ist."
     },
     "applyRestartUnreachable": {
-      "title": "Macros updated, but automatic restart was unavailable",
-      "detail": "Your changes were saved. Moonraker could not be reached, so please restart Klipper manually when it is safe."
+      "title": "Makros aktualisiert, aber der automatische Neustart war nicht möglich",
+      "detail": "Deine Änderungen sind gespeichert. Moonraker war nicht erreichbar, starte Klipper daher manuell neu, sobald das gefahrlos möglich ist."
     },
     "cacheCleanupFailed": {
       "title": "Cache-Bereinigung fehlgeschlagen",
