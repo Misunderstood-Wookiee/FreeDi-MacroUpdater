@@ -111,12 +111,13 @@
     "unknown": "Unbekannt"
   },
   "macro": {
-    "modifiedDesc": "Dieses Makro existiert lokal und weicht von der Upstream-Version ab.",
-    "newDesc": "Dieses Makro existiert lokal nicht und kann hinzugefügt werden.",
-    "selectionHint": "Markiert = diese Version installieren, nicht markiert = diese Version überspringen.",
+    "modifiedDesc": "Dein Makro unterscheidet sich von der neuen Version von FreeDi.",
+    "newDesc": "Dieses Makro hast du noch nicht.",
+    "selectionHint": "Mit Haken: Die neue Version von FreeDi ersetzt dein Makro. Ohne Haken: Dein Makro bleibt und diese neue Version wird nicht mehr angeboten.",
+    "addHint": "Mit Haken: Das neue Makro von FreeDi wird hinzugefügt. Ohne Haken: Es wird nicht hinzugefügt und nicht mehr angeboten.",
     "localModifiedBadge": "Lokal geändert",
-    "ownEditHint": "Du hast dieses Makro selbst geändert, deshalb ist es nicht angehakt. Hake es an, um deine Änderung durch diese Version zu ersetzen. Ohne Haken bleibt dein Makro, und diese Version wird beim nächsten Mal wieder angezeigt.",
-    "keepMine": "Mein Makro behalten und diese Version nicht mehr anzeigen",
+    "ownEditHint": "Du hast dieses Makro selbst geändert, deshalb ist es nicht angehakt. Mit Haken: Die neue Version von FreeDi ersetzt dein Makro. Ohne Haken: Dein Makro bleibt und die neue Version wird beim nächsten Mal wieder angeboten.",
+    "keepMine": "Mein Makro behalten und diese neue Version nicht mehr anbieten",
     "version": "Version",
     "source": "Quelle"
   },
@@ -192,7 +193,7 @@
     "applySuccess": {
       "title": "Ausgewählte Änderungen übernommen",
       "macros": "{count} Makro-Änderungen wurden in macros.cfg geschrieben.",
-      "skipped": "{count} Makro-Versionen wurden für künftige Prüfungen übersprungen.",
+      "skipped": "Nicht mehr angebotene neue Versionen: {count}.",
       "backup": "Backup erstellt unter {path}."
     },
     "applyRestarted": {

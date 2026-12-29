@@ -111,12 +111,13 @@
     "unknown": "Desconhecido"
   },
   "macro": {
-    "modifiedDesc": "Esta macro existe localmente e é diferente da versão upstream.",
-    "newDesc": "Esta macro não existe localmente e pode ser adicionada.",
-    "selectionHint": "Marcada = instalar esta versão, desmarcada = ignorar esta versão.",
+    "modifiedDesc": "A sua macro é diferente da nova versão do FreeDi.",
+    "newDesc": "Você ainda não tem esta macro.",
+    "selectionHint": "Marcada: a nova versão do FreeDi substitui a sua macro. Desmarcada: a sua macro permanece e esta nova versão não é mais oferecida.",
+    "addHint": "Marcada: a nova macro do FreeDi é adicionada. Desmarcada: ela não é adicionada e não é mais oferecida.",
     "localModifiedBadge": "Modificada localmente",
-    "ownEditHint": "Você alterou esta macro, por isso ela não está marcada. Marque-a para substituir a sua alteração por esta versão. Se não marcar, a sua macro permanece e esta versão será mostrada novamente na próxima vez.",
-    "keepMine": "Manter a minha macro e não mostrar mais esta versão",
+    "ownEditHint": "Você alterou esta macro, por isso ela não está marcada. Marcada: a nova versão do FreeDi substitui a sua macro. Desmarcada: a sua macro permanece e a nova versão será oferecida novamente na próxima vez.",
+    "keepMine": "Manter a minha macro e não oferecer mais esta nova versão",
     "version": "Versão",
     "source": "Fonte"
   },
@@ -192,7 +193,7 @@
     "applySuccess": {
       "title": "Alterações selecionadas aplicadas",
       "macros": "{count} alterações de macros foram escritas em macros.cfg.",
-      "skipped": "{count} versões de macros foram ignoradas para verificações futuras.",
+      "skipped": "Novas versões que não serão mais oferecidas: {count}.",
       "backup": "Backup criado em {path}."
     },
     "applyRestarted": {

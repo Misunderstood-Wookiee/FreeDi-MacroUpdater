@@ -111,12 +111,13 @@
     "unknown": "Inconnu"
   },
   "macro": {
-    "modifiedDesc": "Cette macro existe localement et diffère de la version en amont.",
-    "newDesc": "Cette macro n’existe pas localement et peut être ajoutée.",
-    "selectionHint": "Cochée = installer cette version, décochée = ignorer cette version.",
+    "modifiedDesc": "Votre macro est différente de la nouvelle version de FreeDi.",
+    "newDesc": "Vous n'avez pas encore cette macro.",
+    "selectionHint": "Cochée : la nouvelle version de FreeDi remplace votre macro. Décochée : votre macro est conservée et cette nouvelle version n'est plus proposée.",
+    "addHint": "Cochée : la nouvelle macro de FreeDi est ajoutée. Décochée : elle n'est pas ajoutée et n'est plus proposée.",
     "localModifiedBadge": "Modifiée localement",
-    "ownEditHint": "Vous avez modifié cette macro, elle n'est donc pas cochée. Cochez-la pour remplacer votre modification par cette version. Si vous ne la cochez pas, votre macro est conservée et cette version sera de nouveau affichée la prochaine fois.",
-    "keepMine": "Garder ma macro et ne plus afficher cette version",
+    "ownEditHint": "Vous avez modifié cette macro, elle n'est donc pas cochée. Cochée : la nouvelle version de FreeDi remplace votre macro. Décochée : votre macro est conservée et la nouvelle version sera de nouveau proposée la prochaine fois.",
+    "keepMine": "Garder ma macro et ne plus proposer cette nouvelle version",
     "version": "Version",
     "source": "Source"
   },
@@ -192,7 +193,7 @@
     "applySuccess": {
       "title": "Modifications sélectionnées appliquées",
       "macros": "{count} modifications de macros ont été écrites dans macros.cfg.",
-      "skipped": "{count} versions de macros ont été ignorées pour les prochaines vérifications.",
+      "skipped": "Nouvelles versions qui ne seront plus proposées : {count}.",
       "backup": "Sauvegarde créée à {path}."
     },
     "applyRestarted": {

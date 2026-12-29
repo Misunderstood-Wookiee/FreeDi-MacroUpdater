@@ -111,12 +111,13 @@
     "unknown": "Unknown"
   },
   "macro": {
-    "modifiedDesc": "This macro exists locally and differs from the upstream version.",
-    "newDesc": "This macro does not exist locally and can be added.",
-    "selectionHint": "Checked = install this version, unchecked = skip this version.",
+    "modifiedDesc": "Your macro is different from the new version from FreeDi.",
+    "newDesc": "You do not have this macro yet.",
+    "selectionHint": "Ticked: the new version from FreeDi replaces your macro. Not ticked: your macro stays and this new version is not offered again.",
+    "addHint": "Ticked: the new macro from FreeDi is added. Not ticked: it is not added and not offered again.",
     "localModifiedBadge": "Locally modified",
-    "ownEditHint": "You changed this macro yourself, so it is not ticked. Tick it to replace your change with this version. If you leave it unticked, your macro stays and this version is shown again next time.",
-    "keepMine": "Keep my macro and do not show this version again",
+    "ownEditHint": "You changed this macro yourself so it is not ticked. Ticked: the new version from FreeDi replaces your macro. Not ticked: your macro stays and the new version is offered again next time.",
+    "keepMine": "Keep my macro and do not offer this new version again",
     "version": "Version",
     "source": "Source"
   },
@@ -192,7 +193,7 @@
     "applySuccess": {
       "title": "Selected changes applied",
       "macros": "{count} macro changes were written to macros.cfg.",
-      "skipped": "{count} macro versions were skipped for future checks.",
+      "skipped": "{count} new versions will not be offered again.",
       "backup": "Backup created at {path}."
     },
     "applyRestarted": {

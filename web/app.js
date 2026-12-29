@@ -1242,7 +1242,8 @@ function createMacroTitle(type, macro, checkbox) {
   const titleText = createElement('div');
   const name = createElement('strong', 'macro-name', macro.name);
   const summary = createElement('p', 'macro-summary', describeMacroChange(type));
-  const hintKey = macro.local_modified ? 'macro.ownEditHint' : 'macro.selectionHint';
+  const officialHintKey = type === 'add' ? 'macro.addHint' : 'macro.selectionHint';
+  const hintKey = macro.local_modified ? 'macro.ownEditHint' : officialHintKey;
   const hint = createElement('p', 'macro-summary', i18n.t(hintKey));
 
   titleText.appendChild(name);

@@ -87,7 +87,7 @@ function click(box) {
 }
 
 vm.runInContext(
-  `renderScanResults({ scanId: 's', additions: [], warnings: [], modified: [
+  `renderScanResults({ scanId: 's', additions: [{ name: 'fresh', version: '2' }], warnings: [], modified: [
      { name: 'official', version: '2', diff: '' },
      { name: 'own', version: '2', diff: '', local_modified: true },
    ] })`,
@@ -95,6 +95,7 @@ vm.runInContext(
 );
 
 const [official, own] = context.document.getElementById('modified').children;
+const [fresh] = context.document.getElementById('new').children;
 const state = () => ({
   updates: Object.fromEntries(
     vm.runInContext('getSelectedUpdates()', context).map((item) => [item.name, item.action])
@@ -106,6 +107,7 @@ const state = () => ({
 const result = {
   officialTexts: texts(official),
   ownTexts: texts(own),
+  freshTexts: texts(fresh),
   initialOfficialChecked: checkboxes(official)[0].checked,
   initial: state(),
 };
@@ -127,5 +129,7 @@ if (keep) {
 }
 click(checkboxes(official)[0]);
 result.officialUnticked = state();
+click(checkboxes(fresh)[0]);
+result.freshUnticked = state();
 
 process.stdout.write(JSON.stringify(result));
