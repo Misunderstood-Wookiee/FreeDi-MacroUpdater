@@ -1,0 +1,80 @@
+# Copyright (C) 2026 Jürgen Herrmann
+# SPDX-License-Identifier: GPL-2.0-only
+
+name: Clean up merged upstream PR branches
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cleanup-merged-upstream-pr-branches
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.repository == 'Misunderstood-Wookiee/FreeDi-MacroUpdater'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fork
+        uses: actions/checkout@v4
+
+      - name: Delete unchanged branches after upstream merges
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json
+          import re
+          import subprocess
+
+          branches = {
+              1: "feat/macro-comment-merge",
+              2: "feat/Implemented-collapsible-Macro-Changes,-Modified,-and-New-section",
+          }
+          fork = "Misunderstood-Wookiee/FreeDi-MacroUpdater"
+          for number, branch in branches.items():
+              pr = json.loads(subprocess.run(
+                  ["gh", "api", f"repos/Phil1988/FreeDi-MacroUpdater/pulls/{number}"],
+                  check=True, capture_output=True, text=True,
+              ).stdout)
+              if pr["merged"] is False:
+                  print(f"PR {number} is not merged; keeping {branch}.", flush=True)
+                  continue
+              if pr["merged"] is not True:
+                  raise ValueError(f"PR {number} has an invalid merged state")
+              head = pr["head"]
+              repo = head.get("repo") or {}
+              sha = head["sha"]
+              if (
+                  repo.get("full_name") != fork
+                  or head["ref"] != branch
+                  or not re.fullmatch(r"[0-9a-f]{40}", sha)
+              ):
+                  raise ValueError(f"PR {number} does not match the expected branch")
+              ref = f"refs/heads/{branch}"
+              remote = subprocess.run(
+                  ["git", "ls-remote", "--heads", "origin", ref],
+                  check=True, capture_output=True, text=True,
+              ).stdout.strip()
+              if not remote:
+                  print(f"Branch {branch} is already absent.", flush=True)
+                  continue
+              entries = remote.splitlines()
+              if len(entries) != 1 or len(entries[0].split()) != 2:
+                  raise ValueError(f"Unexpected remote refs for {branch}")
+              current_sha, current_ref = entries[0].split()
+              if current_ref != ref:
+                  raise ValueError(f"Unexpected remote ref for {branch}")
+              if current_sha != sha:
+                  print(f"::warning::Branch {branch} changed after the PR; not deleting.")
+                  continue
+              subprocess.run(
+                  ["git", "push", f"--force-with-lease={ref}:{sha}", "origin", f":{ref}"],
+                  check=True,
+              )
+              print(f"Deleted {branch} after upstream PR {number} merged.", flush=True)
